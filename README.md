@@ -20,8 +20,56 @@ Pick "Add to queue", and the post goes live at your next free slot, with retries
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Postline hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Postline demo: overview, queue, drafts, compose and published posts" width="88%"></a>
+  <br><sub>Screen recording (20 s). Click for the full-quality MP4. Walks through the overview, the weekly queue, drafts, the compose screen and published results.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Postline animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-overview.png"><img src="docs/assets/01-overview.png" alt="Overview"></a><br><b>Overview</b><br><sub>Scheduled, drafts, published and impressions, with posting analytics.</sub></td><td width="50%"><a href="docs/assets/02-queue.png"><img src="docs/assets/02-queue.png" alt="Queue"></a><br><b>Queue</b><br><sub>Posts fill your weekly time slots automatically; open slots are one click to fill.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-drafts.png"><img src="docs/assets/03-drafts.png" alt="Drafts and ideas"></a><br><b>Drafts and ideas</b><br><sub>Keep rough ideas and polished drafts until they are ready to queue.</sub></td><td width="50%"><a href="docs/assets/04-compose.png"><img src="docs/assets/04-compose.png" alt="Compose"></a><br><b>Compose</b><br><sub>Turn notes or an article link into drafts in your own voice and tone.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-published.png"><img src="docs/assets/05-published.png" alt="Published"></a><br><b>Published</b><br><sub>Everything that went live with the numbers you recorded.</sub></td><td width="50%"><a href="docs/assets/06-settings.png"><img src="docs/assets/06-settings.png" alt="Settings"></a><br><b>Settings</b><br><sub>LinkedIn connection, posting times and writing voice.</sub></td></tr>
+</table>
+
+### How it works
+
+Ideas become drafts, drafts are dropped into weekly time slots, and a cron-driven publisher posts to LinkedIn at the scheduled time; you record the results afterwards.
+
+```mermaid
+flowchart LR
+  A[Idea or notes or article link] --> B[Compose<br/>AI drafts per tone, in your voice]
+  B --> C[Draft]
+  C --> D[Queue<br/>weekly time slots]
+  D --> E{Slot time reached?}
+  E -- yes --> F[Publisher cron<br/>/api/cron/publish]
+  F --> G[LinkedIn API]
+  G --> H[Published]
+  H --> I[Record or import metrics]
+  I --> J[Analytics<br/>best days, tones, top posts]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). LinkedIn is not connected and no AI provider is configured, so nothing was published and AI drafting shows its template fallback; the posts and numbers come from the repository's demo seed.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Postline](#why-postline)
 - [What you get](#what-you-get)
 - [How it fits together](#how-it-fits-together)
